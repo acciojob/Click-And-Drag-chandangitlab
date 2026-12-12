@@ -9,6 +9,9 @@ let initialLeft = 0;
 let initialTop = 0;
 
 cubes.forEach(cube => {
+  cube.style.position = 'relative';
+  cube.style.cursor = 'grab';
+
   cube.addEventListener('mousedown', (e) => {
     activeCube = cube;
     startX = e.clientX;
