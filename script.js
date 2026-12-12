@@ -8,7 +8,7 @@ let startY = 0;
 let initialLeft = 0;
 let initialTop = 0;
 
-cubes.forEach(cube => {
+cubes.forEach((cube) => {
   cube.style.position = 'relative';
   cube.style.cursor = 'grab';
 
@@ -18,6 +18,7 @@ cubes.forEach(cube => {
     startY = e.clientY;
     initialLeft = parseFloat(cube.style.left) || 0;
     initialTop = parseFloat(cube.style.top) || 0;
+
     cube.style.zIndex = '1000';
     cube.style.cursor = 'grabbing';
   });
@@ -38,14 +39,13 @@ document.addEventListener('mousemove', (e) => {
 
   if (cubeRect.left < containerRect.left) {
     newLeft += containerRect.left - cubeRect.left;
-  }
-  if (cubeRect.right > containerRect.right) {
+  } else if (cubeRect.right > containerRect.right) {
     newLeft -= cubeRect.right - containerRect.right;
   }
+
   if (cubeRect.top < containerRect.top) {
     newTop += containerRect.top - cubeRect.top;
-  }
-  if (cubeRect.bottom > containerRect.bottom) {
+  } else if (cubeRect.bottom > containerRect.bottom) {
     newTop -= cubeRect.bottom - containerRect.bottom;
   }
 
@@ -55,7 +55,8 @@ document.addEventListener('mousemove', (e) => {
 
 document.addEventListener('mouseup', () => {
   if (!activeCube) return;
-  activeCube.style.cursor = 'grab';
+
   activeCube.style.zIndex = '';
+  activeCube.style.cursor = 'grab';
   activeCube = null;
 });
