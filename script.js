@@ -55,7 +55,7 @@ document.addEventListener('mousemove', (e) => {
 
 document.addEventListener('mouseup', () => {
   if (!activeCube) return;
-  activeCube.style.zIndex = '';
   activeCube.style.cursor = 'grab';
+  activeCube.style.zIndex = '';
   activeCube = null;
 });
